@@ -131,10 +131,12 @@ fd --gen-completions zsh > ~/.local/share/zsh/completions/_fd
 atuin import zsh
 
 # atuin: OPTIONAL encrypted history sync across machines (Mac + lab servers).
-# Run `register` once on your first machine, then `login` on each other machine
-# using the same key (atuin key on the first machine gives the recovery key).
-atuin register -u <username> -e <email>   # first machine only
-# atuin login -u <username>                # each additional machine
+# Uncomment exactly ONE of the two below. Running register on a second machine
+# makes a separate account, and its history never syncs with the first.
+#   register -> first machine only, creates the account
+#   login    -> every other machine, needs the recovery key (`atuin key` on the first)
+# atuin register -u <username> -e <email>
+# atuin login -u <username>
 atuin sync
 ```
 
@@ -148,7 +150,7 @@ atuin sync
 | --------------------------------------------------- | ------------------- |
 | [neovim](https://neovim.io/)                        | Vim-based editor    |
 | [lazygit](https://github.com/jesseduffield/lazygit) | Terminal UI for git |
-| [git-delta](https://github.com/dandavid/delta)      | Better git diffs    |
+| [git-delta](https://github.com/dandavison/delta)    | Better git diffs    |
 
 ```bash
 brew install neovim lazygit git-delta
@@ -173,12 +175,11 @@ Inside neovim, install formatters:
 | [claude-sync](https://github.com/tawanorg/claude-sync) | Sync Claude Code sessions across machines (encrypted, own bucket) |
 
 ```bash
-brew install bat jq aichat
+brew install bat jq aichat yazi
+brew install codex                 # OpenAI Codex CLI
 
 # Zsh completions for bat
 bat --completion=zsh > ~/.local/share/zsh/completions/_bat
-brew install --cask claude-code    # Claude Code CLI
-brew install codex                 # OpenAI Codex CLI
 brew install anomalyco/tap/opencode # opencode agent (pulls ripgrep)
 
 # Paseo: needs node/npm from mise (section 4). Launches on first install.
@@ -225,7 +226,13 @@ claude-sync pull                   # pick "backup existing files" at the prompt
 # Sessions over 100MB upload fine but can NEVER be pulled back: MaxDownloadSize
 # is a hardcoded 100MB on the download path only. Pull reports them failed
 # forever. Keep sessions small. Upstream: tawanorg/claude-sync#87
+```
 
+Claude Code CLI. Casks are macOS only, so Linux uses the native installer:
+
+```bash
+brew install --cask claude-code                        # macOS
+curl -fsSL https://claude.ai/install.sh | bash         # Linux
 ```
 
 ### 7b. tmux plugin dependencies
@@ -266,8 +273,8 @@ These are only needed on a local macOS machine (not remote servers).
 ### 9. Terminal Emulator & Apps
 
 ```bash
-# yazi + its optional dependencies
-brew install yazi ffmpeg sevenzip poppler resvg imagemagick
+# yazi's optional dependencies (yazi itself is installed in section 7)
+brew install ffmpeg sevenzip poppler resvg imagemagick
 
 brew install --cask ghostty         # GPU-accelerated terminal
 brew install --cask claude          # Claude desktop app
