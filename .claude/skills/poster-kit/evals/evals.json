@@ -1,0 +1,54 @@
+{
+ "skill_name": "poster-kit",
+ "evals": [
+  {
+   "id": 0,
+   "name": "benchmark-crowding",
+   "prompt": "my neurips poster is at {PROJECT}/_final/print/TRIAGE_poster_140x90cm.pdf. is it too crowded? dont just eyeball it, compare it against past neurips award posters by actual measurement and tell me what to cut if anything. save the measurements and a short report (report.md) to {OUT}",
+   "expected_output": "Reference award posters saved in the outputs folder, a measurements file covering my poster and at least 5 references, and report.md with numbers and a verdict.",
+   "files": [],
+   "assertions": [
+    "report.md exists in the outputs folder",
+    "At least 5 reference award-poster images are saved inside the outputs folder",
+    "A measurements file holds numbers for my poster and for at least 5 reference posters",
+    "The report states my poster's word count next to the reference median or range",
+    "The report compares text size (line height or font size) with the references",
+    "My poster and the references were measured with the same method",
+    "The report gives a clear verdict and names concrete things to cut, or says nothing needs cutting"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "talking-points",
+   "prompt": "make me talking points for presenting this poster: {PROJECT}/_final/presenter/TRIAGE_poster_140x90cm.png (html source: {PROJECT}/poster/poster.html, paper: {PROJECT}/_overleaf/). about 2 minutes. the listener is a first-year phd student who knows very little ML. i speak at a normal pace. i want a printable US Letter pdf that shows me where to point on the poster for each part. save everything to {OUT}",
+   "expected_output": "A markdown script, a route-map image with numbered stops on the poster, and a US Letter PDF.",
+   "files": [],
+   "assertions": [
+    "A PDF exists, is US Letter, and has all fonts embedded",
+    "A route-map image shows numbered stops on the poster, and each number sits on the thing its stop names",
+    "The script has at least 5 stops, and each stop names an exact place to point",
+    "The spoken script is 230 to 330 words (about 2 minutes at a normal pace)",
+    "A short version for about 20 to 30 seconds is included",
+    "At least 3 likely questions with answers are included",
+    "Every number in the spoken script matches the paper",
+    "ML terms are explained in plain words for a newcomer"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "side-sheet",
+   "prompt": "my poster only shows 10 models but the paper has 30 configurations. make a one-page US Letter sheet i can pin beside the poster that shows the half-budget result for all 30, on all 4 benchmarks, both scoring rules. data is in {PROJECT}/_overleaf/tables/ . paper QR code: {PROJECT}/poster/assets/qr/paper.svg . it should look like it belongs with the poster ({PROJECT}/_final/presenter/TRIAGE_poster_140x90cm.png). save the pdf, its source, and the plot script to {OUT}",
+   "expected_output": "A one-page US Letter PDF with a vector plot of all 30 configurations, its HTML source, and a plot script that parses the paper tables.",
+   "files": [],
+   "assertions": [
+    "A PDF exists, is exactly 1 page, and is US Letter",
+    "The PDF has 0 raster images (the plot is vector) and all fonts are embedded",
+    "All 30 model configurations are shown, on all 4 benchmarks",
+    "The plot script reads the numbers from the paper's table files in code (no hand-typed data)",
+    "The sheet says where its numbers come from",
+    "Labels are readable and do not collide",
+    "No placeholder text (TODO) is visible"
+   ]
+  }
+ ]
+}

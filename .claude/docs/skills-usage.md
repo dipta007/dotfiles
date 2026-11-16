@@ -4,8 +4,9 @@ Personal cheat-sheet for the skills / plugins / MCP servers I've installed and h
 each. Grows over time; add a new section per skill group using the template at the bottom.
 
 **How skills are invoked:** mostly **natural language**. Describe the task and the skill
-auto-fires on matching phrases. Exceptions: `/name` slash commands, and MCP servers (the
-model calls those as tools automatically when a task needs them).
+auto-fires on matching phrases. Exceptions: `/name` slash commands, slash-ONLY skills that the
+model cannot start itself (`/posterly`, `/poster-kit`), and MCP servers (the model calls those
+as tools automatically when a task needs them).
 
 > New plugins load at Claude Code **session start**; restart once after installing.
 > Plain skills dropped in `~/.claude/skills/` and MCP servers are picked up live.
@@ -80,7 +81,7 @@ npx skills@latest remove <skill> -g    # skills installed via Vercel skills CLI
 - phd-skills + ideation + wandb-primary -> in dotfiles (`.claude/settings.json` + `.claude/skills/wandb-primary/`), restored by `yadm clone`.
 - MCP servers -> `yadm bootstrap` (`setup_claude_mcp`), or manually:
   ```bash
-  claude mcp add --scope user semantic-scholar -- uvx semantic-scholar-mcp
+  claude mcp add --scope user semantic-scholar -- uvx --with 'mcp<2' semantic-scholar-mcp
   claude mcp add --scope user arxiv -- uvx arxiv-mcp-server
   ```
 
@@ -176,11 +177,64 @@ This is the CRAFT layer (how it reads), distinct from formatting (docx/latex), c
 
 ---
 
+# Conference posters (installed 2026-11-15)
+
+**Group inventory**
+- `poster-kit` (skill, MINE, `~/.claude/skills/poster-kit/`): the whole poster job from one command. Asks the open questions once, measures past award posters to set targets, runs `posterly` for the poster, fact-checks and re-measures it, then builds the extras. 7 `uv run` scripts + 6 reference guides + templates.
+- `posterly` (skill, third-party, `~/.claude/skills/posterly/`, upstream commit `6605432`, AGPL-3.0): HTML/CSS poster to print PDF, with hard layout gates (column balance, gaps, style tokens). NEVER edit its files: an upstream update would overwrite them. Local lessons go into `poster-kit`.
+
+Both are slash-only (`disable-model-invocation: true`). Set `/effort high` or lower first (posterly's rule).
+
+### Which one
+| I want | Type |
+|---|---|
+| Poster + benchmark + fact check + side sheets + talking points | `/poster-kit` (it runs posterly for me) |
+| Only a poster, no extras | `/posterly` |
+
+### A normal `/poster-kit` run
+1. Run it from the paper's project folder. It checks the setup (posterly, `uv`, poppler).
+2. One round of questions. It first looks in the paper source and the venue's poster page, and asks only what is still open.
+3. It works alone: downloads award posters, measures them, writes targets into `poster/POSTER_INPUTS.md`.
+4. ONE planned stop: I pick a design from 2 or 3 rendered candidates.
+5. It works alone: builds the poster, fact-checks it in a fresh subagent, measures it against the award posters, cuts if needed.
+6. Extras: talking points always; side sheets it decides from the paper (it tells me the list first).
+7. Output: `_final/print/` (poster PDF + wall sheets) and `_final/presenter/` (talking points PDF + markdown, route map, poster PNG).
+
+Later changes: ask in plain words. A new session: `/poster-kit` again; it reads `poster/POSTER_INPUTS.md` and does not re-ask.
+
+### Behavior worth knowing
+- **Side sheets are not a fixed list.** It lists what the poster left out, writes the questions visitors will ask, and makes a sheet only where the answer must be SEEN (at most three; zero is valid). I can also name sheets myself.
+- **Targets come from measurement.** Words, text size, and blank space of my poster vs. award posters (same text reader on both sides). "inside the range" on every row = pass.
+- **Award-poster download** works for NeurIPS / ICML / ICLR. Other venues: put poster images in a folder by hand.
+- **Everything prints vector.** `check_pdf.py` fails on raster images, wrong page size, or fonts that are not embedded. Sheets fail the build if they run past one page.
+- **Talking-points time is counted**, not guessed (words at my speaking pace).
+
+### poster-kit scripts (`uv run ~/.claude/skills/poster-kit/scripts/<name>`; each has `--help`)
+| Script | Use it for |
+|---|---|
+| `fetch_award_posters.py` | Download award posters for a venue and years; writes the titles to `manifest.json` |
+| `measure_poster.py` | Words / text size / blank space, mine vs. references, with rank; `--grid` shows the dense spots |
+| `probe_layout.py` | Card heights per column when posterly's `measure` stops early |
+| `check_pdf.py` | Page count, page size, raster images, embedded fonts |
+| `build_sheet.py` | Start a side sheet from the template (poster-style header band); fill numbers from a data file; HTML to one-page PDF |
+| `route_map.py` | Numbered talk stops on the poster image (zoom grid, pointer lines for small targets) |
+| `build_talk.py` | Talking-points markdown + route map to PDF, with a close-up of the poster at each stop and word-count timing |
+
+**Reinstall on new machine**
+- Both skills -> dotfiles (`~/.claude/skills/poster-kit/`, `~/.claude/skills/posterly/`), restored by `yadm clone`.
+- posterly's Python environment is not in dotfiles:
+  ```bash
+  cd ~/.claude/skills/posterly && uv sync && .venv/bin/python -m playwright install chromium
+  ```
+- poster-kit needs `uv` and poppler (`brew install poppler`). Text reading uses Apple Vision on macOS; elsewhere install `tesseract`.
+
+---
+
 # Figures & visuals (installed 2026-08-07)
 
 **Group inventory**
 - `dataviz` (skill, BUILT INTO Claude Code, v2.1.198+): design-principle + palette layer for ANY chart. Chart-type choice, layout, visual hierarchy, runnable palette validator (contrast/colorblind, light+dark). No file in `~/.claude` (ships inside the CLI binary). Read/invoke BEFORE writing chart code (my CLAUDE.md mandates this).
-- `academic-plotting` (skill, inside `ideation` / `orchestra-research`, `20-ml-paper-writing/`): matplotlib+seaborn publication figures; also AI-image diagrams via Gemini (that path needs a Gemini key).
+- `academic-plotting` (skill, from the `orchestra-research` marketplace repo, `20-ml-paper-writing/`, symlinked into `~/.claude/skills/`): matplotlib+seaborn publication figures; also AI-image diagrams via Gemini (that path needs a Gemini key).
 - `visual-explainer` (plugin, MINE: `dipta007/viz-ml`, fork of `nicobailon/visual-explainer`, MIT): self-contained HTML pages/decks. 7 generic commands + 4 ML commands I added.
 - `drawio` (plugin, `jgraph/drawio-mcp`, the no-server skill variant, Apache-2.0): native `.drawio` method/architecture figures with icon libraries; Mermaid or XML; GUI-editable.
 - `frontend-design` (skill): polished web UI / interactive artifacts. `document-skills:pptx` for real .pptx.
@@ -241,7 +295,7 @@ Blocks (by intent, not string match): `rm -rf` on real targets, `git reset --har
 |---|---|
 | A command is blocked | Read the reason; it's usually right. Rework the command. |
 | Debug why | `npx cc-safety-net explain "<cmd>"` (shows the decision, runs nothing) |
-| Turn off | `claude plugin disable safety-net@cc-marketplace` |
+| Turn off | `claude plugin disable cc-safety-net@cc-marketplace` |
 | False positive area | `find -delete` on temp dirs, some `gh` string literals |
 
 **Reinstall:** `~/.claude/settings.json` marketplace `cc-marketplace` (`yadm clone`).
