@@ -87,3 +87,5 @@ extract() {
 alias studio='mosh dipta007@mac-studio'
 alias air='mosh dipta007@shubhashiss-macbook-air'
 alias hermes='mosh roy@hermes -- tmux new -A -s main'
+alias devbox='mosh --ssh="ssh -p 2223" -p 60100:60120 roydipta@my-cloud'
+alias nas='ssh -p 2222 roydipta@my-cloud'
