@@ -90,7 +90,7 @@ app_rules = [
   { app_id = "com.apple.finder", floating = true },
   { app_id = "com.apple.systempreferences", floating = true },
   # chrome popups make macos report every chrome window as AXDialog, so rift would drop them
-  { app_id = "com.google.Chrome", manage = true },
+  { app_id = "com.google.Chrome" },
   # but not its own popups (address bar dropdown, dialogs, tooltips): untitled AXDialog / AXHelpTag
   { app_id = "com.google.Chrome", ax_subrole = "AXDialog", title_regex = "^$", manage = false },
   { app_id = "com.google.Chrome", ax_role = "AXHelpTag", manage = false },
@@ -187,6 +187,7 @@ ms = "Alt + Shift"
 [binding_modes.service]
 "Escape" = ["reload_config", { binding_mode = "default" }]
 "F" = ["toggle_window_floating", { binding_mode = "default" }]
+"U" = ["unjoin_windows", { binding_mode = "default" }]
 "Alt + Shift + H" = [{ join_window = "left" }, { binding_mode = "default" }]
 "Alt + Shift + J" = [{ join_window = "down" }, { binding_mode = "default" }]
 "Alt + Shift + K" = [{ join_window = "up" }, { binding_mode = "default" }]
