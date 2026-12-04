@@ -1,4 +1,6 @@
 #!/bin/bash
+# archive is skip-worktree (~/.local is a symlink), so pull never refreshes it
+yadm show HEAD:.local/share/yadm/archive > "$HOME/.local/share/yadm/archive"
 yadm decrypt
 
 # yadm exports GIT_DIR/GIT_WORK_TREE to hooks, so a bare `git` targets THIS yadm repo.
