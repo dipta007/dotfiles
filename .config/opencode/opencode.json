@@ -1,5 +1,13 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "claude-skill-guide": {
+      "path": "~/.claude/docs"
+    },
+    "research-junshi-archive": {
+      "path": "~/.claude/research-junshi"
+    }
+  },
   "provider": {
     "explabs": {
       "npm": "@ai-sdk/openai-compatible",
@@ -70,11 +78,11 @@
       }
     }
   },
-  "model": "meta/muse-spark-1.1",
+  "model": "openai/gpt-6.1-terra",
   "mcp": {
     "semantic-scholar": {
       "type": "local",
-      "command": ["uvx", "--with", "mcp<2", "--with", "pymupdf", "semantic-scholar-mcp"]
+      "command": ["uvx", "--with", "mcp<2", "semantic-scholar-mcp"]
     },
     "arxiv": {
       "type": "local",
@@ -120,6 +128,20 @@
       },
       "enabled": true,
       "timeout": 120000
+    },
+    "servers": {
+      "huggingface-skills": {
+        "type": "remote",
+        "url": "https://huggingface.co/mcp"
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      }
     }
-  }
+  },
+  "plugins": [
+    "cc-safety-net@2.10.1",
+    "github:obra/superpowers#22f0b463e7a5e579904dd6211a520321035526f7"
+  ]
 }
