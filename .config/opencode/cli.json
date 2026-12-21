@@ -4,16 +4,58 @@
     "leader": "ctrl+space",
     "prompt.stash": "ctrl+s",
     "prompt.stash.pop": "<leader>v",
-    "prompt.stash.list": "<leader>p"
+    "prompt.stash.list": "<leader>p",
+    "session.rename": "ctrl+alt+r"
   },
-  "theme": {
-    "name": "tokyonight"
-  },
+  "plugins": [
+    "-opencode.notifications",
+    "github:ttyobiwan/opencode-prompt-history#52a428eb8a30a7c8febd0e97d22b33ccf8feb4e9",
+    {
+      "package": "@leohenon/opencode-vim-plugin@0.2.1",
+      "options": {
+        "enabled": true,
+        "vim_initial_mode": "insert",
+        "vim_enter_submit": true,
+        "vim_insert_after_submit": true
+      }
+    }
+  ],
   "attention": {
     "notifications": true,
-    "sound": true
+    "sound": false
+  },
+  "diffs": {
+    "wrap": "word",
+    "view": "auto"
   },
   "session": {
+    "sidebar": "auto",
+    "scrollbar": true,
+    "thinking": "show",
+    "markdown": "rendered",
+    "verbosity": "low",
+    "grouping": "auto",
+    "image_preview": true,
+    "new_location": "launch",
     "permissions": "autoaccept"
+  },
+  "animations": true,
+  "theme": {
+    "name": "claude-tokyonight-night"
+  },
+  "tabs": {
+    "mode": "on",
+    "layout": "horizontal",
+    "indicators": "numbers"
+  },
+  "scroll": {
+    "acceleration": true
+  },
+  "prompt": {
+    "paste": "compact",
+    "image_preview": true
+  },
+  "terminal": {
+    "copy": "select"
   }
 }

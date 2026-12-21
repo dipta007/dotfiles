@@ -1,0 +1,336 @@
+{
+  "Chenruishuo/posterly": {
+    "posterly": [
+      "",
+      null
+    ]
+  },
+  "a-little-hoof/Rebuttal-Done-Right": {
+    "openreview-rebuttal-format": [
+      "skills/openreview-rebuttal-format",
+      null
+    ]
+  },
+  "aloth/olcli": {
+    "overleaf": [
+      "",
+      null
+    ]
+  },
+  "anthropics/claude-plugins-official": {
+    "claude-md-improver": [
+      "plugins/claude-md-management/skills/claude-md-improver",
+      null
+    ]
+  },
+  "anthropics/skills": {
+    "docx": [
+      "skills/docx",
+      null
+    ],
+    "frontend-design": [
+      "skills/frontend-design",
+      "a249e2a5569680940caf121d447c9473697660fa260effbced1e221f128b2b5c"
+    ],
+    "pdf": [
+      "skills/pdf",
+      "2638b47a1c1a5be79de47be361776683f8d3599f9b70e06128738f65c376482b"
+    ],
+    "pptx": [
+      "skills/pptx",
+      null
+    ],
+    "skill-creator": [
+      "skills/skill-creator",
+      null
+    ],
+    "xlsx": [
+      "skills/xlsx",
+      null
+    ]
+  },
+  "cloudflare/skills": {
+    "cloudflare-marketplace/agents-sdk": [
+      "skills/agents-sdk",
+      "5cc65d1c83ca8412b5af3549462db8a242c52d9b89cb4080db561472fe21455c"
+    ],
+    "cloudflare-marketplace/basin": [
+      "skills/basin",
+      "7593771625d4ccb3a85b36c1e7989323dc428a9c3c512a33f9a5687c1f854463"
+    ],
+    "cloudflare-marketplace/cf-cli": [
+      "skills/cf-cli",
+      null
+    ],
+    "cloudflare-marketplace/cloudflare": [
+      "skills/cloudflare",
+      null
+    ],
+    "cloudflare-marketplace/cloudflare-email-service": [
+      "skills/cloudflare-email-service",
+      null
+    ],
+    "cloudflare-marketplace/cloudflare-one": [
+      "skills/cloudflare-one",
+      "295d727734a8f69dd4315f0bc31a93f230d03148b9bca60d253c3155f044e538"
+    ],
+    "cloudflare-marketplace/cloudflare-one-migrations": [
+      "skills/cloudflare-one-migrations",
+      "969df505e355c6b7b1fe2237828aa605db1c7d35202d3edbc696841c1bbb9716"
+    ],
+    "cloudflare-marketplace/durable-objects": [
+      "skills/durable-objects",
+      "38631005382f8b624745e631cb8b1c1ffc7530b4e8e7936dda30d3b66ba2568a"
+    ],
+    "cloudflare-marketplace/gateway-workers": [
+      "skills/gateway-workers",
+      "c72eb7d61390ea332df84f1a80f9006a6c6cf9fdb6c40e03dd6a7db4c1f58e61"
+    ],
+    "cloudflare-marketplace/k2": [
+      "skills/k2",
+      "fbe21a5d83a1bf2b3471d39feeb85be871c55691acc2b45110ecb1f7839e9aba"
+    ],
+    "cloudflare-marketplace/nextjs-on-cloudflare": [
+      "skills/nextjs-on-cloudflare",
+      null
+    ],
+    "cloudflare-marketplace/sandbox-migrate-to-next": [
+      "skills/sandbox-migrate-to-next",
+      "f094e987a2e0c8a537e5c48314b4264a14230feda3b2ae36a56ac7a5efd31b34"
+    ],
+    "cloudflare-marketplace/sandbox-next": [
+      "skills/sandbox-next",
+      "02cb8c30e603edee97b431be9102f26bc26d79ed77e60db0291fad694ca2fa2d"
+    ],
+    "cloudflare-marketplace/sandbox-stable": [
+      "skills/sandbox-stable",
+      "622c019a56004f46a8f9c17bc1d75fc3c811224e2332383fe87c1d5ec33f3a77"
+    ],
+    "cloudflare-marketplace/turnstile-spin": [
+      "skills/turnstile-spin",
+      null
+    ],
+    "cloudflare-marketplace/web-perf": [
+      "skills/web-perf",
+      null
+    ],
+    "cloudflare-marketplace/workers-best-practices": [
+      "skills/workers-best-practices",
+      "e09e2161fd02c43a4b5379c6651e3e5aa38671887ee2ae2de92c06e703d76bca"
+    ],
+    "cloudflare-marketplace/workers-profiling": [
+      "skills/workers-profiling",
+      "bff04ec523c9eb98ff1dab8f724dbda4b1536c86df335da55e65e94ef13ee8b9"
+    ],
+    "cloudflare-marketplace/wrangler": [
+      "skills/wrangler",
+      "f1b4ddb1585afe716e875aec54de6a4c1d43b33801b36ca4bc5bcfaf174c4218"
+    ]
+  },
+  "conorbronsdon/avoid-ai-writing": {
+    "avoid-ai-writing": [
+      "plugins/avoid-ai-writing/skills/avoid-ai-writing",
+      null
+    ]
+  },
+  "dipta007/skim": {
+    "skim/skim-deep": [
+      "skills/deep",
+      null
+    ],
+    "skim/skim-story": [
+      "skills/story",
+      null
+    ]
+  },
+  "dipta007/viz-ml": {
+    "visual-explainer": [
+      "plugins/visual-explainer",
+      null
+    ]
+  },
+  "fcakyon/phd-skills": {
+    "paper-verification": [
+      "plugin/skills/paper-check",
+      null
+    ],
+    "phd-skills/compare": [
+      "plugin/skills/compare",
+      null
+    ],
+    "phd-skills/dataset-curation": [
+      "plugin/skills/dataset-curation",
+      "750fc1f88cd597259762e7739179129e8c12d9a16a591308f9af09d5fd245d9d"
+    ],
+    "phd-skills/debug": [
+      "plugin/skills/debug",
+      null
+    ],
+    "phd-skills/experiment-design": [
+      "plugin/skills/experiment-design",
+      null
+    ],
+    "phd-skills/latex-setup": [
+      "plugin/skills/paper-write",
+      null
+    ],
+    "phd-skills/launch": [
+      "plugin/skills/launch",
+      null
+    ],
+    "phd-skills/literature-research": [
+      "plugin/skills/literature-research",
+      null
+    ],
+    "phd-skills/paper-writing": [
+      "plugin/skills/paper-write",
+      null
+    ],
+    "phd-skills/reproduce": [
+      "plugin/skills/reproduce",
+      null
+    ],
+    "phd-skills/research-publishing": [
+      "plugin/skills/paper-check",
+      null
+    ],
+    "reviewer-defense": [
+      "plugin/skills/rebuttal",
+      null
+    ]
+  },
+  "huggingface/skills": {
+    "huggingface-skills/hf-cli": [
+      "skills/hf-cli",
+      null
+    ],
+    "huggingface-skills/hf-cloud-aws-context-discovery": [
+      "skills/hf-cloud-aws-context-discovery",
+      "8d76e073c70ba209a33bb8f8b4dc56d9ebd0a0e14aacf93c2f31d6d4843228d9"
+    ],
+    "huggingface-skills/hf-cloud-python-env-setup": [
+      "skills/hf-cloud-python-env-setup",
+      "b3cef0465e4aabaae61052691671b7e6cc419663e2d3a61ec7a3598af5784cee"
+    ],
+    "huggingface-skills/hf-cloud-sagemaker-deployment-planner": [
+      "skills/hf-cloud-sagemaker-deployment-planner",
+      "d54df6c6987bf4a267d338aec2fabc4512a5d1de0f34f5bab505c3226785f443"
+    ],
+    "huggingface-skills/hf-cloud-sagemaker-iam-preflight": [
+      "skills/hf-cloud-sagemaker-iam-preflight",
+      "379a9edc9a41b20efcb9168c1cc102a4bf946ad26a18c47f8530cf907812b34b"
+    ],
+    "huggingface-skills/hf-cloud-sagemaker-production-defaults": [
+      "skills/hf-cloud-sagemaker-production-defaults",
+      "645acf36d4d29f89d3cf42a55770bbce49e3691c85afc57681a07f332f202dbd"
+    ],
+    "huggingface-skills/hf-cloud-serving-image-selection": [
+      "skills/hf-cloud-serving-image-selection",
+      "c05784c97cafd81ac99db6c8f56940308b932736d7174b57f886c145f669c156"
+    ],
+    "huggingface-skills/hf-mem": [
+      "skills/hf-mem",
+      "a7f37e708d795b8de17b698f26f32338124bad0ce516f080031606ca183f8f3c"
+    ],
+    "huggingface-skills/huggingface-best": [
+      "skills/huggingface-best",
+      null
+    ],
+    "huggingface-skills/huggingface-community-evals": [
+      "skills/huggingface-community-evals",
+      null
+    ],
+    "huggingface-skills/huggingface-datasets": [
+      "skills/huggingface-datasets",
+      null
+    ],
+    "huggingface-skills/huggingface-gradio": [
+      "skills/huggingface-gradio",
+      null
+    ],
+    "huggingface-skills/huggingface-llm-trainer": [
+      "skills/huggingface-llm-trainer",
+      null
+    ],
+    "huggingface-skills/huggingface-local-models": [
+      "skills/huggingface-local-models",
+      "ceb0fe55e65f29333161a0dca2ead9ab98da6bc5598408aa78c16e3bc57e9793"
+    ],
+    "huggingface-skills/huggingface-lora-space-builder": [
+      "skills/huggingface-lora-space-builder",
+      null
+    ],
+    "huggingface-skills/huggingface-paper-publisher": [
+      "skills/huggingface-paper-publisher",
+      null
+    ],
+    "huggingface-skills/huggingface-papers": [
+      "skills/huggingface-papers",
+      "0a079f4fd5647c86447c50e5b7a2b9772b52cb70b867344b6aecffb09f39e416"
+    ],
+    "huggingface-skills/huggingface-spaces": [
+      "skills/huggingface-spaces",
+      null
+    ],
+    "huggingface-skills/huggingface-tool-builder": [
+      "skills/huggingface-tool-builder",
+      "15b6c7998d272b550aa55ad353acc4ea52497258834fb2769dc06082bfb1e4f7"
+    ],
+    "huggingface-skills/huggingface-trackio": [
+      "skills/huggingface-trackio",
+      "9cfe5843740c2975407b50c53b01dbe3deb8472ae9fabfcd93fb65b1d3b23448"
+    ],
+    "huggingface-skills/huggingface-vision-trainer": [
+      "skills/huggingface-vision-trainer",
+      null
+    ],
+    "huggingface-skills/huggingface-zerogpu": [
+      "skills/huggingface-zerogpu",
+      "dcafdd0c77f257474c083e0ed486c247c0b19d7f1352020363d789f1c8d55b94"
+    ],
+    "huggingface-skills/train-sentence-transformers": [
+      "skills/train-sentence-transformers",
+      null
+    ],
+    "huggingface-skills/transformers-js": [
+      "skills/transformers-js",
+      "b108b13e48ffd247524050fb282bc407cbe46611839f69eab541eae25e83df83"
+    ],
+    "huggingface-skills/trl-training": [
+      "skills/trl-training",
+      "745dd19cf69a49547d2a31d8b9791d76bdd52d108ebaa8486251b7e27047a350"
+    ]
+  },
+  "jgraph/drawio-mcp": {
+    "drawio": [
+      "plugins/claude-code/skills/drawio",
+      null
+    ]
+  },
+  "junshi-research/research-junshi": {
+    "research-junshi": [
+      "",
+      null
+    ]
+  },
+  "orchestra-research/AI-research-SKILLs": {
+    "academic-plotting": [
+      "20-ml-paper-writing/academic-plotting",
+      null
+    ],
+    "ideation/brainstorming-research-ideas": [
+      "21-research-ideation/brainstorming-research-ideas",
+      null
+    ],
+    "ideation/creative-thinking-for-research": [
+      "21-research-ideation/creative-thinking-for-research",
+      null
+    ]
+  },
+  "wandb/skills": {
+    "wandb-primary": [
+      "skills/wandb-primary",
+      null
+    ]
+  }
+}

@@ -8,19 +8,23 @@ description: >
   "defend the paper", or "strengthen the paper".
 ---
 
-# Reviewer Defense Methodology
+# Rebuttal: Prepare for Peer Review
 
-You are helping a researcher prepare for peer review by identifying weaknesses, selecting the strongest results, and drafting responses to likely questions.
+Use the venue in the request if provided. Keep analysis read-only. Require explicit approval before tracker access, execution, scheduling, editing or posting a reply.
 
-## Step 1: Vulnerability Analysis
+## Step 1: Read the Paper and Results
 
-Read the paper and identify weaknesses from a reviewer's perspective:
+Discover the paper, result and config files as in Step 1 (Discover Files) of `paper-verification`, including wandb logs and checkpoint directories. Then list the paper's claims (contributions and experiments), its metrics and baselines, and every available run and its outcome, including the ablation variants the configs define.
+
+## Step 2: Vulnerability Analysis
+
+Identify weaknesses from a reviewer's perspective:
 
 ### Technical Weaknesses
 - Missing baselines that reviewers would expect
 - Evaluation metrics that don't fully capture the contribution
 - Assumptions stated without justification
-- Scalability concerns not addressed
+- Scalability or generalization concerns not addressed
 - Missing error analysis or failure case discussion
 
 ### Presentation Weaknesses
@@ -37,9 +41,9 @@ Read the paper and identify weaknesses from a reviewer's perspective:
 - Hyperparameter sensitivity not explored
 - No computational cost comparison
 
-## Step 2: Venue-Specific Anticipation
+## Step 3: Venue-Specific Anticipation
 
-Different venues have different review cultures:
+If a venue was given, use its matching entry below.
 
 **Top-tier ML/CV conferences (CVPR, NeurIPS, ICLR, ECCV)**:
 - Expect extensive ablation studies
@@ -57,53 +61,40 @@ Different venues have different review cultures:
 - Deeper analysis and more experiments than conferences
 - Writing quality and organization matter more
 
-## Step 3: Question Generation
+## Step 4: Question Generation
 
-Generate likely reviewer questions, ranked by probability:
-
-For each question:
-1. **The question** — phrased as a reviewer would write it
-2. **Why they'd ask** — what triggers this concern
-3. **Can existing data answer it?** — yes (point to specific data) or no (new experiment needed)
-4. **Draft response** — if answerable, write a concise response
-
-Template:
+List the 10 most likely reviewer questions, most likely first, phrased as a reviewer would write them, in this form:
 ```
 Q: [Reviewer question]
 Motivation: [Why this would be asked]
-Answerable: [Yes — cite Table X / No — would need experiment Y]
+Answerable: [Yes, cite Table X / No, would need experiment Y]
 Draft response: [If answerable, 2-3 sentences]
 ```
 
-Generate at least 10 questions, prioritized by likelihood.
+## Step 5: Ablation Selection
 
-## Step 4: Ablation Selection
+Take each delta from Ablation analysis in `compare` (same-step, interaction-checked), then rank:
 
-From all available experiments, select the subset that:
+| Run | Factor Changed | Primary Metric Delta | Narrative Strength | Include? |
+|-----|---------------|--------------------|--------------------|----------|
 
-1. **Proves the core contribution** — the single most important ablation
-2. **Shows each component's value** — incremental additions showing improvement
-3. **Addresses anticipated weaknesses** — preemptively answers likely questions
-4. **Tells a coherent story** — the progression makes narrative sense
-
-Ranking criteria for each ablation:
-- **Impact magnitude**: how much does it change the primary metric?
-- **Narrative strength**: does it clearly support a specific claim?
+Ranking criteria:
+- **Impact magnitude**: how much does it change the primary metric? The largest improvement is the most convincing.
+- **Narrative strength**: does it directly support a specific paper claim?
 - **Uniqueness**: does it show something no other ablation shows?
+- **Anticipated questions**: does it preemptively answer likely reviewer concerns?
 - **Cost**: main paper vs appendix (based on space constraints)
+- **Coverage**: together the picks prove the core contribution, show each component's value and answer the top questions from Step 4
 
-## Step 5: Negative Results
+Recommend: main paper (top 3-5) vs supplementary (rest).
 
-Negative results are valuable when properly framed:
+## Step 6: Negative Results
 
-- "We explored X but found it did not improve over Y because Z"
-- This shows thoroughness and provides insight
-- Frame as "analysis" not "failure"
-- Include in supplementary if not in main paper
+Frame negative results as analysis, not failure ("We explored X but found it did not improve over Y because Z"), and put them in the supplementary if they do not fit the main paper.
 
-## Step 6: Rebuttal Preparation
+## Step 7: Rebuttal Preparation
 
-If responding to actual reviews:
+For actual reviews, use `writing-craft` for prose and `openreview-rebuttal-format` for OpenReview formatting. Do not assume an experiment has been completed.
 
 1. **Read ALL reviews** before responding to any
 2. **Identify common concerns** across reviewers
@@ -125,8 +116,20 @@ We thank Reviewer X for their thoughtful feedback.
 
 ## Output Format
 
-Produce:
-1. **Weakness table**: categorized weaknesses with severity
-2. **Top 10 anticipated questions**: with answerability and draft responses
-3. **Recommended ablation subset**: with justification for each
-4. **Suggested text edits**: specific paragraphs to strengthen before submission
+```
+## Rebuttal Report
+
+### Weaknesses
+[Table of categorized weaknesses with severity, prioritized]
+
+### Recommended Ablation Subset
+[Table with justification for each]
+
+### Top 10 Anticipated Questions
+[Numbered list with answerability and draft responses]
+
+### Suggested Edits
+[Specific paragraph-level improvements to strengthen before submission]
+```
+
+Add the per-reviewer rebuttal drafts from Step 7 when responding to actual reviews.

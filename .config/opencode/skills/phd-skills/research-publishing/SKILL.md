@@ -8,13 +8,11 @@ description: >
   "code release", or "prepare for publication".
 ---
 
-# Research Publishing Methodology
-
-You are helping a researcher prepare their code and artifacts for public release alongside a paper submission.
+# Code Release Preparation
 
 ## Step 1: Repository Assessment
 
-Before any changes, audit the current state:
+Audit read-only first. Keep private results and credentials local. Report sensitive findings by location without quoting their values. Get explicit approval for execution, installs, deletion, edits and publishing. Each commit, push or PR requires a specific request.
 
 1. **Sensitive content scan**:
    - API keys, tokens, credentials (grep for common patterns)
@@ -26,7 +24,7 @@ Before any changes, audit the current state:
    - List all dependencies with pinned versions
    - Identify any proprietary or restricted-license dependencies
    - Check for abandoned/unmaintained dependencies
-   - Verify all dependencies are pip/conda installable
+   - Verify the documented environment with `uv` for Python and flag missing dependencies
 
 3. **Code organization**:
    - Identify dead code, debugging artifacts, scratch files
@@ -58,7 +56,7 @@ For each experiment in the paper:
 - [ ] Configuration file exists and matches paper's hyperparameters
 - [ ] Random seeds are set and documented
 - [ ] Training command is documented end-to-end
-- [ ] Evaluation command produces the reported numbers
+- [ ] Evaluation command produces the reported numbers (see check 6, Eval integrity, in `paper-verification`)
 - [ ] Data preprocessing steps are scripted (not manual)
 - [ ] Hardware requirements are documented (GPU type, memory, time)
 - [ ] Dependencies are version-pinned
@@ -67,7 +65,7 @@ For each experiment in the paper:
 
 A research README must include:
 
-1. **Title + one-line description**
+1. **Title, authors, institutions + one-line description**
 2. **Paper link** (arXiv, venue page)
 3. **Visual** (architecture diagram, key result figure, or demo GIF)
 4. **Installation** (step-by-step, tested on clean environment)
@@ -75,18 +73,18 @@ A research README must include:
 6. **Training** (full reproduction commands)
 7. **Evaluation** (reproduce paper numbers)
 8. **Model zoo / checkpoints** (download links with expected metrics)
-9. **Citation** (BibTeX block)
+9. **Citation** (BibTeX block, plus the venue after acceptance) and acknowledgement
 10. **License**
 
 ## Step 5: Code Cleanup
 
-Apply minimal, targeted cleanup:
+Propose minimal, targeted cleanup and wait for approval:
 
 1. **Remove** debugging prints, commented-out code, scratch experiments
 2. **Replace** hardcoded paths with configurable paths (env vars or args)
 3. **Add** docstrings to public functions (not internal helpers)
 4. **Ensure** the main entry points are clearly documented
-5. **Do NOT** refactor working code for style: it adds risk for no benefit
+5. **Do NOT** refactor working code for style. It adds risk for no benefit.
 
 ## Step 6: License Selection
 
@@ -104,13 +102,14 @@ Default recommendation: MIT for code, CC BY 4.0 for datasets/models.
 
 ## Step 7: Pre-Release Testing
 
-Before publishing:
+After approval, test the proposed release in an isolated directory before publishing:
 
 1. Clone into a fresh directory
 2. Follow README installation steps exactly
 3. Run quick start commands
-4. Run evaluation to verify numbers match paper
+4. Rerun check 6 (Eval integrity) from `paper-verification` on the fresh clone
 5. Check that no sensitive information is in git history
+6. Diff every number in the README and model cards against the paper tables
 
 ## Output Format
 

@@ -125,6 +125,31 @@
       "timeout": 30000
     },
     "servers": {
+      "exa-agent": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp?tools=agent_tools&login"
+      },
+      "expedia": {
+        "type": "remote",
+        "url": "https://www.expedia.com/mcp",
+        "protocol": "legacy",
+        "disabled": true
+      },
+      "booking": {
+        "type": "remote",
+        "url": "https://demandapi-mcp.booking.com/v1/sp/mcp/",
+        "protocol": "legacy",
+        "oauth": false,
+        "headers": {
+          "x-booking-affiliate-id": "{env:BOOKING_AFFILIATE_ID}",
+          "x-booking-authorization": "{env:BOOKING_DEMAND_API_KEY}"
+        },
+        "disabled": true
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      },
       "docling": {
         "type": "local",
         "protocol": "2026-07-28",

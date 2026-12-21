@@ -1,0 +1,30 @@
+% Illustrative values only. Replace from verified experiment records.
+\begin{table*}[!htbp]
+\tablestyle{5pt}{1.1}
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\begin{tabular}{lx{44}x{44}}
+\toprule
+levels & AP $\uparrow$ & ms $\downarrow$ \\
+\midrule
+three & 48.0 & 1.4 \\
+two$^{\dagger}$ & \textbf{48.6} & \textbf{1.2} \\
+\bottomrule
+\end{tabular}
+\par\smallskip (a) prediction levels
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\begin{tabular}{lx{44}x{44}}
+\toprule
+recipe & small AP $\uparrow$ & large AP $\uparrow$ \\
+\midrule
+recipe A & \textbf{48.6} & 55.1 \\
+recipe B & 48.2 & \textbf{55.6} \\
+\bottomrule
+\end{tabular}
+\par\smallskip (b) training recipe
+\end{minipage}
+\caption{Related panels with illustrative values. Each panel answers a separate ablation question under its own fixed protocol. Bold stays within each panel and column. $^{\dagger}$Selected design.}
+\label{tab:multi-panel}
+\end{table*}
