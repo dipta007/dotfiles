@@ -232,36 +232,12 @@
       "skills/hf-mem",
       "a7f37e708d795b8de17b698f26f32338124bad0ce516f080031606ca183f8f3c"
     ],
-    "huggingface-skills/huggingface-best": [
-      "skills/huggingface-best",
-      null
-    ],
-    "huggingface-skills/huggingface-community-evals": [
-      "skills/huggingface-community-evals",
-      null
-    ],
     "huggingface-skills/huggingface-datasets": [
       "skills/huggingface-datasets",
       null
     ],
     "huggingface-skills/huggingface-gradio": [
       "skills/huggingface-gradio",
-      null
-    ],
-    "huggingface-skills/huggingface-llm-trainer": [
-      "skills/huggingface-llm-trainer",
-      null
-    ],
-    "huggingface-skills/huggingface-local-models": [
-      "skills/huggingface-local-models",
-      "ceb0fe55e65f29333161a0dca2ead9ab98da6bc5598408aa78c16e3bc57e9793"
-    ],
-    "huggingface-skills/huggingface-lora-space-builder": [
-      "skills/huggingface-lora-space-builder",
-      null
-    ],
-    "huggingface-skills/huggingface-paper-publisher": [
-      "skills/huggingface-paper-publisher",
       null
     ],
     "huggingface-skills/huggingface-papers": [
@@ -271,10 +247,6 @@
     "huggingface-skills/huggingface-spaces": [
       "skills/huggingface-spaces",
       null
-    ],
-    "huggingface-skills/huggingface-tool-builder": [
-      "skills/huggingface-tool-builder",
-      "15b6c7998d272b550aa55ad353acc4ea52497258834fb2769dc06082bfb1e4f7"
     ],
     "huggingface-skills/huggingface-trackio": [
       "skills/huggingface-trackio",
