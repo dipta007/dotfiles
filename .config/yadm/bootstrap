@@ -7,6 +7,7 @@ import json
 import socket
 import getpass
 import platform
+import shutil
 import subprocess
 
 
@@ -130,6 +131,110 @@ def setup_claude_mcp():
         cprint("Warning: research tooling setup needs attention", "YELLOW")
 
 
+def _fix_agy_plugin_agents():
+    plugins_root = os.path.join(HOME_DIR, ".gemini", "config", "plugins")
+    for rel in (
+        "code-simplifier/agents/code-simplifier.md",
+        "pr-review-toolkit/agents/code-reviewer.md",
+        "pr-review-toolkit/agents/code-simplifier.md",
+    ):
+        path = os.path.join(plugins_root, rel)
+        if not os.path.isfile(path):
+            continue
+        with open(path, "r") as f:
+            text = f.read()
+        updated = re.sub(r"^model:\s*opus\s*$", "model: inherit", text, count=1, flags=re.M)
+        if updated != text:
+            with open(path, "w") as f:
+                f.write(updated)
+
+    for rel in (
+        "phd-skills/agents/experiment-analyzer.md",
+        "phd-skills/agents/paper-auditor.md",
+    ):
+        path = os.path.join(plugins_root, rel)
+        if not os.path.isfile(path):
+            continue
+        with open(path, "r") as f:
+            text = f.read()
+        match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n?(.*)$", text, re.S)
+        if not match:
+            continue
+        hdr, body = match.group(1), match.group(2)
+        new_hdr = re.sub(r"^tools:.*(?:\n|$)", "", hdr, flags=re.M)
+        new_hdr = re.sub(r"^isolation:.*(?:\n|$)", "", new_hdr, flags=re.M)
+        new_hdr = re.sub(r"^memory:.*(?:\n|$)", "", new_hdr, flags=re.M)
+        new_hdr = re.sub(r"^hooks:[\s\S]*$", "", new_hdr, flags=re.M).strip()
+        if not re.search(r"^subagent:\s*", new_hdr, re.M):
+            new_hdr = f"{new_hdr}\nsubagent: true"
+        updated = f"---\n{new_hdr}\n---\n\n{body.lstrip()}"
+        if updated != text:
+            with open(path, "w") as f:
+                f.write(updated)
+
+
+def setup_antigravity():
+    cprint("Setting up Antigravity plugins and tooling", "CYAN")
+    statusline = os.path.join(HOME_DIR, ".gemini", "antigravity-cli", "statusline.sh")
+    if os.path.isfile(statusline):
+        os.chmod(statusline, 0o755)
+
+    agy = shutil.which("agy")
+    if not agy:
+        cprint("Warning: agy not found; skipping Antigravity plugin setup", "YELLOW")
+        return
+
+    cache_root = os.path.join(HOME_DIR, ".claude", "plugins", "cache")
+    plugins_root = os.path.join(HOME_DIR, ".gemini", "config", "plugins")
+    plugin_sources = (
+        ("cc-safety-net", "cc-marketplace/cc-safety-net"),
+        ("superpowers", "claude-plugins-official/superpowers"),
+        ("cloudflare", "cloudflare/cloudflare"),
+        ("code-simplifier", "claude-plugins-official/code-simplifier"),
+        ("pr-review-toolkit", "claude-plugins-official/pr-review-toolkit"),
+        ("phd-skills", "phd-skills/phd-skills"),
+    )
+    for name, rel in plugin_sources:
+        if os.path.isdir(os.path.join(plugins_root, name)):
+            continue
+        parent = os.path.join(cache_root, rel)
+        candidates = []
+        if os.path.isdir(parent):
+            candidates = sorted(
+                os.path.join(parent, d)
+                for d in os.listdir(parent)
+                if os.path.isdir(os.path.join(parent, d)) and not d.startswith(".")
+            )
+        if not candidates:
+            cprint(f"Warning: plugin source missing for {name} ({parent})", "YELLOW")
+            continue
+        result = subprocess.run([agy, "plugin", "install", candidates[-1]])
+        if result.returncode:
+            cprint(f"Warning: failed to install Antigravity plugin {name}", "YELLOW")
+
+    _fix_agy_plugin_agents()
+
+    checks = [
+        ("git", "statusline"),
+        ("jq", "statusline"),
+        ("node", "cc-safety-net hook"),
+        ("uvx", "arxiv/pandoc/semantic-scholar MCP"),
+        ("npx", "duckduckgo/playwright MCP"),
+        ("zotero-mcp", "zotero MCP"),
+        ("docling-mcp-server", "docling MCP"),
+    ]
+    if OS == "Darwin":
+        checks.append(("peekaboo", "peekaboo MCP"))
+    missing = [f"{cmd} ({purpose})" for cmd, purpose in checks if not shutil.which(cmd)]
+    browse_path = os.path.join(HOME_DIR, ".local", "bin", "browse")
+    if not (os.path.isfile(browse_path) and os.access(browse_path, os.X_OK)):
+        missing.append("~/.local/bin/browse (browse MCP)")
+    if missing:
+        cprint("Warning: missing binaries for Antigravity:", "YELLOW")
+        for item in missing:
+            cprint(f"  - {item}", "YELLOW")
+
+
 def clear_env_vars():
     cprint("Clearing environment variables", "CYAN")
     env_vars = ["BW_CLIENTID", "BW_SESSION", "BW_PASSWORD", "BW_CLIENTSECRET"]
@@ -181,6 +286,7 @@ def main():
         if os.path.isfile(installer) and subprocess.run(["sh", installer]).returncode:
             cprint("Warning: OpenCode memory dependencies need attention", "YELLOW")
         setup_claude_mcp()
+        setup_antigravity()
         cprint("Bootstrap completed successfully", "GREEN")
     except Exception as e:
         cprint(f"Error: {e}", "RED")

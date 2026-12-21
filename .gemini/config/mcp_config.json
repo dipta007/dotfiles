@@ -1,0 +1,97 @@
+{
+  "mcpServers": {
+    "arxiv": {
+      "args": [
+        "arxiv-mcp-server"
+      ],
+      "command": "uvx",
+      "disabled": false
+    },
+    "browse": {
+      "args": [
+        "-c",
+        "exec \"$HOME/.local/bin/browse\" mcp"
+      ],
+      "command": "sh",
+      "disabled": false,
+      "env": {
+        "OPENCODE_BROWSER_RUNTIME": "auto-update"
+      }
+    },
+    "docling": {
+      "args": [
+        "--transport",
+        "stdio",
+        "conversion",
+        "generation"
+      ],
+      "command": "docling-mcp-server",
+      "disabled": false,
+      "env": {
+        "DOCLING_MCP_CONVERSION_MODE": "local"
+      }
+    },
+    "duckduckgo": {
+      "args": [
+        "-y",
+        "@oevortex/ddg_search"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "exa": {
+      "disabled": false,
+      "serverUrl": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa"
+    },
+    "exa-agent": {
+      "disabled": false,
+      "serverUrl": "https://mcp.exa.ai/mcp?tools=agent_tools\u0026login"
+    },
+    "figma": {
+      "disabled": false,
+      "serverUrl": "https://mcp.figma.com/mcp"
+    },
+    "huggingface-skills": {
+      "disabled": false,
+      "serverUrl": "https://huggingface.co/mcp"
+    },
+    "pandoc": {
+      "args": [
+        "mcp-pandoc"
+      ],
+      "command": "uvx",
+      "disabled": false
+    },
+    "peekaboo": {
+      "args": [
+        "mcp"
+      ],
+      "command": "peekaboo",
+      "disabled": false
+    },
+    "playwright": {
+      "args": [
+        "-c",
+        "exec npx -y @playwright/mcp@latest --user-data-dir \"$HOME/.cache/opencode-playwright-profile\" --caps vision"
+      ],
+      "command": "sh",
+      "disabled": false
+    },
+    "semantic-scholar": {
+      "args": [
+        "--with",
+        "mcp\u003c2",
+        "semantic-scholar-mcp"
+      ],
+      "command": "uvx",
+      "disabled": false
+    },
+    "zotero": {
+      "args": [
+        "serve"
+      ],
+      "command": "zotero-mcp",
+      "disabled": false
+    }
+  }
+}

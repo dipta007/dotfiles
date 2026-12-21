@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "path": "~/.config/opencode/skills",
+      "exclude": [
+        "academic-plotting",
+        "built-in-browser",
+        "chrome-browser",
+        "cloudflare-marketplace",
+        "computer-use",
+        "dataviz",
+        "docs",
+        "drawio",
+        "huggingface-skills",
+        "ideation",
+        "import-memory",
+        "overleaf",
+        "paper-verification",
+        "phd-skills",
+        "reviewer-defense",
+        "skim"
+      ]
+    },
+    {
+      "path": "~/.config/opencode/skills/huggingface-skills"
+    },
+    {
+      "path": "~/.config/opencode/skills/ideation"
+    },
+    {
+      "path": "~/.config/opencode/skills/skim"
+    }
+  ]
+}

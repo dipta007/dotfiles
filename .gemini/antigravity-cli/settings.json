@@ -1,0 +1,14 @@
+{
+  "altScreenMode": "always",
+  "colorScheme": "tokyo night",
+  "editorMode": "vim",
+  "effort": "high",
+  "model": "Gemini Helium (High)",
+  "notifications": true,
+  "statusLine": {
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "type": "command"
+  },
+  "toolPermission": "always-proceed",
+  "vimInsertFirst": true
+}
