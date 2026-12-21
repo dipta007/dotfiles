@@ -79,6 +79,10 @@
     }
   },
   "model": "openai/gpt-6.1-terra",
+  "compaction": {
+    "auto": true,
+    "buffer": "20.282%"
+  },
   "mcp": {
     "semantic-scholar": {
       "type": "local",
