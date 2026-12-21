@@ -141,6 +141,7 @@
     }
   },
   "plugins": [
+    "-opencode.provider.openai-context-caps",
     "cc-safety-net@2.10.1",
     "github:obra/superpowers#22f0b463e7a5e579904dd6211a520321035526f7"
   ]
