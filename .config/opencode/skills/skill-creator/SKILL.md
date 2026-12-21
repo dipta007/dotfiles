@@ -11,7 +11,7 @@ At a high level, the process of creating a skill goes like this:
 
 - Decide what you want the skill to do and roughly how it should do it
 - Write a draft of the skill
-- Create a few test prompts and run claude-with-access-to-the-skill on them
+- Create a few test prompts and evaluate the skill in OpenCode
 - Help the user evaluate the results both qualitatively and quantitatively
   - While the runs happen in the background, draft some quantitative evals if there aren't any (if there are some, you can either use as is or modify if you feel something needs to change about them). Then explain them to the user (or if they already existed, explain the ones that already exist)
   - Use the `eval-viewer/generate_review.py` script to show the user the results for them to look at, and also let them look at the quantitative metrics
@@ -64,7 +64,7 @@ Check available MCPs - if useful for research (searching docs, finding similar s
 Based on the user interview, fill in these components:
 
 - **name**: Skill identifier
-- **description**: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All "when to use" info goes here, not in the body. Note: currently Claude has a tendency to "undertrigger" skills -- to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit "pushy". So for instance, instead of "How to build a simple fast dashboard to display internal Anthropic data.", you might write "How to build a simple fast dashboard to display internal Anthropic data. Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics, or wants to display any kind of company data, even if they don't explicitly ask for a 'dashboard.'"
+- **description**: State what the skill does and when OpenCode should load it. Include specific user goals and distinguish similar tasks outside the skill's scope. OpenCode sees this description before it reads the body.
 - **compatibility**: Required tools, dependencies (optional, rarely needed)
 - **the rest of the skill :)**
 
@@ -353,7 +353,7 @@ This is optional, requires subagents, and most users won't need it. The human re
 
 ## Description Optimization
 
-The description field in SKILL.md frontmatter is the primary mechanism that determines whether Claude invokes a skill. After creating or improving a skill, offer to optimize the description for better triggering accuracy.
+After creating or improving a skill, offer to test how well its name and description match user requests. This workflow estimates selection using OpenCode 2.6.6. It never installs the candidate, runs the requests, or calls agent tools.
 
 ### Step 1: Generate trigger eval queries
 
@@ -366,7 +366,7 @@ Create 20 eval queries — a mix of should-trigger and should-not-trigger. Save 
 ]
 ```
 
-The queries must be realistic and something a Claude Code or Claude.ai user would actually type. Not abstract requests, but requests that are concrete and specific and have a good amount of detail. For instance, file paths, personal context about the user's job or situation, column names and values, company names, URLs. A little bit of backstory. Some might be in lowercase or contain abbreviations or typos or casual speech. Use a mix of different lengths, and focus on edge cases rather than making them clear-cut (the user will get a chance to sign off on them).
+Write distinct requests an OpenCode user might type. Use synthetic paths, company names and values. Vary the length and wording. Include edge cases and avoid private information.
 
 Bad: `"Format this data"`, `"Extract text from PDF"`, `"Create a chart"`
 
@@ -395,34 +395,34 @@ This step matters — bad eval queries lead to bad descriptions.
 
 ### Step 3: Run the optimization loop
 
-Tell the user: "This will take some time — I'll run the optimization loop in the background and check on it periodically."
+Use the `opencode` CLI with an available model in `provider/model` or `provider/model#variant` format. The scripts use `opencode api post /api/experimental/generate/text`. OpenCode handles authentication. Never read credentials or change settings to run this evaluation.
 
-Save the eval set to the workspace, then run in the background:
+Review inputs for sensitive data first. The CLI takes the request in `--data`, which can appear in local process listings and has a system size limit. Evaluation sends the name, description and query to the configured model. Improvement also sends the full `SKILL.md`, training failures and prior proposals. Optional `--results-dir` logs include improvement prompts and responses.
+
+Save the approved eval set in the workspace. From the `skill-creator` directory, run:
 
 ```bash
-python -m scripts.run_loop \
+uv run --no-project python -m scripts.run_loop \
   --eval-set <path-to-trigger-eval.json> \
   --skill-path <path-to-skill> \
-  --model <model-id-powering-this-session> \
+  --model '<provider/model>' \
   --max-iterations 5 \
   --verbose
 ```
 
-Use the model ID from your system prompt (the one powering the current session) so the triggering test matches what the user actually experiences.
+Use the current session's provider and model when available. For evaluation alone, use `scripts.run_eval` with `--eval-set` and `--skill-path`. Its optional `--model` defaults to the server's model. For one revision, pass the evaluation JSON file to `scripts.improve_description` with `--eval-results`, `--skill-path` and `--model`.
 
-While it runs, periodically tail the output to give the user updates on which iteration it's on and what the scores look like.
+Progress and the HTML report path go to stderr. The script does not open a browser. Use `--report none` to skip the report. Timeouts, provider errors and invalid selection responses stop the run so they cannot count as correct negative decisions.
 
-This handles the full optimization loop automatically. It splits the eval set into 60% train and 40% held-out test, evaluates the current description (running each query 3 times to get a reliable trigger rate), then calls Claude to propose improvements based on what failed. It re-evaluates each new description on both train and test, iterating up to 5 times. When it's done, it opens an HTML report in the browser showing the results per iteration and returns JSON with `best_description` — selected by test score rather than train score to avoid overfitting.
+The loop holds out about 40% of cases for testing and keeps at least one training case per available class. It asks the model three times per query by default. Training errors guide revisions. JSON on stdout includes `best_description`, selected by test score when test cases exist and by training score otherwise.
 
-### How skill triggering works
+### How to read the scores
 
-Understanding the triggering mechanism helps design better eval queries. Skills appear in Claude's `available_skills` list with their name + description, and Claude decides whether to consult a skill based on that description. The important thing to know is that Claude only consults skills for tasks it can't easily handle on its own — simple, one-step queries like "read this PDF" may not trigger a skill even if the description matches perfectly, because Claude can handle them directly with basic tools. Complex, multi-step, or specialized queries reliably trigger skills when the description matches.
-
-This means your eval queries should be substantive enough that Claude would actually benefit from consulting a skill. Simple queries like "read file X" are poor test cases — they won't trigger skills regardless of description quality.
+`trigger_rate` is the fraction of YES responses to a stateless question about whether to load the skill. The model sees one candidate and no expected label. Real sessions include other skills, conversation history and instructions, so actual invocation rates can differ.
 
 ### Step 4: Apply the result
 
-Take `best_description` from the JSON output and update the skill's SKILL.md frontmatter. Show the user before/after and report the scores.
+Show the user the original description, `best_description` and the scores. The scripts leave the skill unchanged. Apply the proposed description only with the user's approval.
 
 ---
 
@@ -460,7 +460,7 @@ In Claude.ai, the core workflow is the same (draft → test → review → impro
 
 **The iteration loop**: Same as before — improve the skill, rerun the test cases, ask for feedback — just without the browser reviewer in the middle. You can still organize results into iteration directories on the filesystem if you have one.
 
-**Description optimization**: This section requires the `claude` CLI tool (specifically `claude -p`) which is only available in Claude Code. Skip it if you're on Claude.ai.
+**Description optimization**: Skip the automated loop if the OpenCode CLI is unavailable.
 
 **Blind comparison**: Requires subagents. Skip it.
 
@@ -483,7 +483,7 @@ If you're in Cowork, the main things to know are:
 - For whatever reason, the Cowork setup seems to disincline Claude from generating the eval viewer after running the tests, so just to reiterate: whether you're in Cowork or in Claude Code, after running tests, you should always generate the eval viewer for the human to look at examples before revising the skill yourself and trying to make corrections, using `generate_review.py` (not writing your own boutique html code). Sorry in advance but I'm gonna go all caps here: GENERATE THE EVAL VIEWER *BEFORE* evaluating inputs yourself. You want to get them in front of the human ASAP!
 - Feedback works differently: since there's no running server, the viewer's "Submit All Reviews" button will download `feedback.json` as a file. You can then read it from there (you may have to request access first).
 - Packaging works — `package_skill.py` just needs Python and a filesystem.
-- Description optimization (`run_loop.py` / `run_eval.py`) should work in Cowork just fine since it uses `claude -p` via subprocess, not a browser, but please save it until you've fully finished making the skill and the user agrees it's in good shape.
+- Offer description optimization only when the OpenCode CLI is available and the user approves the evaluation.
 - **Updating an existing skill**: The user might be asking you to update an existing skill, not create a new one. Follow the update guidance in the claude.ai section above.
 
 ---
@@ -505,7 +505,7 @@ Repeating one more time the core loop here for emphasis:
 
 - Figure out what the skill is about
 - Draft or edit the skill
-- Run claude-with-access-to-the-skill on test prompts
+- Evaluate the skill in OpenCode with test prompts
 - With the user, evaluate the outputs:
   - Create benchmark.json and run `eval-viewer/generate_review.py` to help the user review them
   - Run quantitative evals

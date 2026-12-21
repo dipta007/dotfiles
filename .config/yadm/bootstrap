@@ -177,6 +177,9 @@ def main():
     try:
         # secret_tokens = setup_bitwarden()
         # setup_bashrc(secret_tokens)
+        installer = os.path.join(HOME_DIR, ".config/opencode/extensions/private-memory/install.sh")
+        if os.path.isfile(installer) and subprocess.run(["sh", installer]).returncode:
+            cprint("Warning: OpenCode memory dependencies need attention", "YELLOW")
         setup_claude_mcp()
         cprint("Bootstrap completed successfully", "GREEN")
     except Exception as e:

@@ -1,0 +1,9 @@
+{
+  "name": "opencode-private-memory",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "opencode-claude-memory": "2.3.2"
+  }
+}

@@ -1,7 +1,44 @@
 """Shared utilities for skill-creator scripts."""
 
+import errno
+import json
+import subprocess
 from pathlib import Path
 
+
+def generate_text(prompt: str, model: str | None, timeout: int = 300) -> str:
+    """Use OpenCode's stateless text endpoint. It has no agent or tools."""
+    body = {"prompt": prompt}
+    if model is not None:
+        provider, _, name = model.partition("/")
+        name, separator, variant = name.partition("#")
+        if not provider or not name or (separator and not variant):
+            raise ValueError("Use an OpenCode model in provider/model or provider/model#variant format")
+        body["model"] = {"providerID": provider, "id": name}
+        if variant:
+            body["model"]["variant"] = variant
+
+    command = ["opencode", "api", "post", "/api/experimental/generate/text",
+               "--data", json.dumps(body, ensure_ascii=False)]
+    try:
+        result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True,
+                                timeout=timeout, encoding="utf-8", errors="replace")
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"OpenCode timed out after {timeout}s") from None
+    except OSError as error:
+        if error.errno == errno.E2BIG:
+            raise RuntimeError("Prompt exceeds the command line limit. Shorten the skill or history.") from None
+        raise RuntimeError(f"Cannot run OpenCode: {error.strerror}") from None
+
+    if result.returncode:
+        raise RuntimeError(f"OpenCode exited {result.returncode}. Check the service, model and provider.")
+    try:
+        text = json.loads(result.stdout)["data"]["text"]
+    except (ValueError, KeyError, TypeError):
+        raise RuntimeError("Invalid OpenCode text response") from None
+    if not isinstance(text, str) or not text.strip():
+        raise RuntimeError("OpenCode returned no text")
+    return text.strip()
 
 
 def parse_skill_md(skill_path: Path) -> tuple[str, str, str]:

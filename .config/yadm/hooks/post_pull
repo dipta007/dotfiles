@@ -18,3 +18,8 @@ RD="$HOME/.claude/skills/research-deck/install.sh"
 # yadm-tracked files, so re-register them here). Idempotent, never fails the pull.
 SW="$HOME/.claude/scripts/sci-writing-tools/install.sh"
 [ -f "$SW" ] && bash "$SW" || true
+
+MEMORY="$HOME/.config/opencode/extensions/private-memory/install.sh"
+if [ -f "$MEMORY" ]; then
+  sh "$MEMORY" || echo "Warning: OpenCode memory dependencies need attention" >&2
+fi

@@ -17,7 +17,7 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
     """Generate HTML report from loop output data. If auto_refresh is True, adds a meta refresh tag."""
     history = data.get("history", [])
     holdout = data.get("holdout", 0)
-    title_prefix = html.escape(skill_name + " \u2014 ") if skill_name else ""
+    title_prefix = html.escape(skill_name + ": ") if skill_name else ""
 
     # Get all unique queries from train and test sets, with should_trigger info
     train_queries: list[dict] = []
@@ -148,7 +148,7 @@ def generate_html(data: dict, auto_refresh: bool = False, skill_name: str = "") 
 <body>
     <h1>""" + title_prefix + """Skill Description Optimization</h1>
     <div class="explainer">
-        <strong>Optimizing your skill's description.</strong> This page updates automatically as Claude tests different versions of your skill's description. Each row is an iteration — a new description attempt. The columns show test queries: green checkmarks mean the skill triggered correctly (or correctly didn't trigger), red crosses mean it got it wrong. The "Train" score shows performance on queries used to improve the description; the "Test" score shows performance on held-out queries the optimizer hasn't seen. When it's done, Claude will apply the best-performing description to your skill.
+        <strong>Estimated skill selection.</strong> Each row shows one description. OpenCode predicts whether it would load the skill for each query. A check means the prediction matches the expected choice. A cross means it does not. Train cases guide revisions. Test cases score them separately. The script leaves the skill unchanged.
     </div>
 """]
 

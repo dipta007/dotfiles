@@ -12,7 +12,6 @@ import random
 import sys
 import tempfile
 import time
-import webbrowser
 from pathlib import Path
 
 from scripts.generate_report import generate_html
@@ -33,9 +32,9 @@ def split_eval_set(eval_set: list[dict], holdout: float, seed: int = 42) -> tupl
     random.shuffle(trigger)
     random.shuffle(no_trigger)
 
-    # Calculate split points
-    n_trigger_test = max(1, int(len(trigger) * holdout))
-    n_no_trigger_test = max(1, int(len(no_trigger) * holdout))
+    # Keep at least one training case per available class.
+    n_trigger_test = max(1, int(len(trigger) * holdout)) if len(trigger) > 1 else 0
+    n_no_trigger_test = max(1, int(len(no_trigger) * holdout)) if len(no_trigger) > 1 else 0
 
     # Split
     test_set = trigger[:n_trigger_test] + no_trigger[:n_no_trigger_test]
@@ -60,6 +59,8 @@ def run_loop(
     log_dir: Path | None = None,
 ) -> dict:
     """Run the eval + improvement loop."""
+    if not eval_set or max_iterations < 1 or not 0 <= holdout < 1:
+        raise ValueError("Provide cases, at least one iteration and a holdout in [0, 1).")
     project_root = find_project_root()
     name, original_description, content = parse_skill_md(skill_path)
     current_description = description_override or original_description
@@ -252,7 +253,7 @@ def main():
     parser.add_argument("--runs-per-query", type=int, default=3, help="Number of runs per query")
     parser.add_argument("--trigger-threshold", type=float, default=0.5, help="Trigger rate threshold")
     parser.add_argument("--holdout", type=float, default=0.4, help="Fraction of eval set to hold out for testing (0 to disable)")
-    parser.add_argument("--model", required=True, help="Model for improvement")
+    parser.add_argument("--model", required=True, help="OpenCode provider/model[#variant] for evaluation and improvement")
     parser.add_argument("--verbose", action="store_true", help="Print progress to stderr")
     parser.add_argument("--report", default="auto", help="Generate HTML report at this path (default: 'auto' for temp file, 'none' to disable)")
     parser.add_argument("--results-dir", default=None, help="Save all outputs (results.json, report.html, log.txt) to a timestamped subdirectory here")
@@ -270,13 +271,12 @@ def main():
     # Set up live report path
     if args.report != "none":
         if args.report == "auto":
-            timestamp = time.strftime("%Y%m%d_%H%M%S")
-            live_report_path = Path(tempfile.gettempdir()) / f"skill_description_report_{skill_path.name}_{timestamp}.html"
+            with tempfile.NamedTemporaryFile(prefix="skill_description_report_", suffix=".html", delete=False) as report:
+                live_report_path = Path(report.name)
         else:
             live_report_path = Path(args.report)
-        # Open the report immediately so the user can watch
         live_report_path.write_text("<html><body><h1>Starting optimization loop...</h1><meta http-equiv='refresh' content='5'></body></html>")
-        webbrowser.open(str(live_report_path))
+        print(f"Live report: {live_report_path}", file=sys.stderr)
     else:
         live_report_path = None
 

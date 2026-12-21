@@ -1,11 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
-    "claude-skill-guide": {
-      "path": "~/.claude/docs"
+    "opencode-skills": {
+      "path": "~/.config/opencode/skills"
     },
     "research-junshi-archive": {
-      "path": "~/.claude/research-junshi"
+      "path": "~/.local/share/opencode/research-junshi"
     }
   },
   "provider": {
@@ -107,7 +107,7 @@
         "-y",
         "@playwright/mcp@latest",
         "--user-data-dir",
-        "/Users/dipta007/.cache/opencode-playwright-profile",
+        "{env:HOME}/.cache/opencode-playwright-profile",
         "--caps",
         "vision"
       ],
@@ -124,16 +124,20 @@
       "enabled": true,
       "timeout": 30000
     },
-    "docling": {
-      "type": "local",
-      "command": ["docling-mcp-server", "--transport", "stdio", "conversion", "generation"],
-      "environment": {
-        "DOCLING_MCP_CONVERSION_MODE": "local"
-      },
-      "enabled": true,
-      "timeout": 120000
-    },
     "servers": {
+      "docling": {
+        "type": "local",
+        "protocol": "2026-07-28",
+        "command": ["docling-mcp-server", "--transport", "stdio", "conversion", "generation"],
+        "environment": {
+          "DOCLING_MCP_CONVERSION_MODE": "local"
+        },
+        "timeout": {
+          "startup": 120000,
+          "catalog": 120000,
+          "execution": 120000
+        }
+      },
       "huggingface-skills": {
         "type": "remote",
         "url": "https://huggingface.co/mcp"
@@ -141,12 +145,42 @@
       "cloudflare": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "peekaboo": {
+        "type": "local",
+        "command": [
+          "peekaboo",
+          "mcp"
+        ]
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "{env:HOME}",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "*_*", "resource": "*", "effect": "ask" },
+    { "action": "skill", "resource": "dhrubo-paper-style", "effect": "deny" },
+    { "action": "skill", "resource": "android-widget-builder", "effect": "deny" },
+    { "action": "skill", "resource": "iphone-widget-builder", "effect": "deny" }
+  ],
   "plugins": [
     "-opencode.provider.openai-context-caps",
     "cc-safety-net@2.10.1",
+    "./extensions/private-memory",
     "github:obra/superpowers#22f0b463e7a5e579904dd6211a520321035526f7"
   ]
 }
