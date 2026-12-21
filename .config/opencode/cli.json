@@ -1,5 +1,11 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "leader": "ctrl+space",
+    "prompt.stash": "ctrl+s",
+    "prompt.stash.pop": "<leader>v",
+    "prompt.stash.list": "<leader>p"
+  },
   "theme": {
     "name": "tokyonight"
   },
