@@ -91,8 +91,8 @@ def configure_zotero(home):
     semantic = object_field(document, "semantic_search")
     semantic.setdefault("embedding_model", "sentence-transformers/all-MiniLM-L6-v2")
     updates = object_field(semantic, "update_config")
-    updates.setdefault("auto_update", False)
-    updates.setdefault("update_frequency", "manual")
+    updates.setdefault("auto_update", True)
+    updates.setdefault("update_frequency", "daily")
     if document != before:
         write_config(path, json.dumps(document, indent=2) + "\n")
 
