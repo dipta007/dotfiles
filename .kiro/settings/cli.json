@@ -1,0 +1,45 @@
+{
+  "chat.defaultModel": "claude-opus-5.5",
+  "chat.modelDefaults": {
+    "claude-opus-5.5": {
+      "output_config": {
+        "effort": "high"
+      }
+    }
+  },
+  "chat.startFullscreen": true,
+  "cleanup.periodDays": 365,
+  "chat.showThinking": "expanded",
+  "chat.theme": "tokyonight-night",
+  "chat.enableNotifications": false,
+  "chat.verbosity.tui": {
+    "filters": [
+      "all",
+      "-subagent"
+    ],
+    "display": {
+      "showToolReasoning": false,
+      "toolArgsMode": "block",
+      "showElapsed": false,
+      "subagent": {
+        "pipeline": false,
+        "prompts": false,
+        "roles": false,
+        "deps": false,
+        "responses": false
+      },
+      "thinkingDisplay": "expanded",
+      "showThinkingContent": true,
+      "showWriteDiffs": true,
+      "showTasks": true,
+      "persistOutput": false,
+      "argsMaxLines": null,
+      "outputMaxLines": 5,
+      "argsMaxChars": null,
+      "outputMaxChars": null,
+      "foldToolRuns": true
+    },
+    "syncedThinking": "expanded",
+    "whyDefaults": true
+  }
+}

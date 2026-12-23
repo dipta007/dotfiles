@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "TokyoNight Night",
+  "based-on": "default",
+  "colors": "tokyo-night",
+  "color.brand": "#bb9af7",
+  "color.text": "#c0caf5",
+  "color.muted": "#7c86ab",
+  "color.accent": "#7dcfff",
+  "color.success": "#9ece6a",
+  "color.error": "#f7768e",
+  "color.warning": "#e0af68",
+  "color.info": "#7aa2f7",
+  "color.rule": "#414868",
+  "color.diff-added-bg": "#24352a",
+  "color.diff-removed-bg": "#3a2730",
+  "color.panel": "#1f2335",
+  "color.selection": "#283457"
+}

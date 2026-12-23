@@ -1,0 +1,8 @@
+rules:
+  - capability: skill
+    match: ["*"]
+    exclude: ["mcp/*", "posterly", "poster-kit", "avoid-ai-writing"]
+    effect: allow
+  - capability: skill
+    match: ["posterly", "poster-kit", "avoid-ai-writing"]
+    effect: ask

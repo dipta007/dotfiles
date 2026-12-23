@@ -235,6 +235,13 @@ def setup_antigravity():
             cprint(f"  - {item}", "YELLOW")
 
 
+def setup_kiro():
+    cprint("Setting up Kiro skills", "CYAN")
+    installer = os.path.join(HOME_DIR, ".kiro", "install.sh")
+    if os.path.isfile(installer) and subprocess.run(["bash", installer]).returncode:
+        cprint("Warning: Kiro setup needs attention", "YELLOW")
+
+
 def clear_env_vars():
     cprint("Clearing environment variables", "CYAN")
     env_vars = ["BW_CLIENTID", "BW_SESSION", "BW_PASSWORD", "BW_CLIENTSECRET"]
@@ -287,6 +294,7 @@ def main():
             cprint("Warning: OpenCode memory dependencies need attention", "YELLOW")
         setup_claude_mcp()
         setup_antigravity()
+        setup_kiro()
         cprint("Bootstrap completed successfully", "GREEN")
     except Exception as e:
         cprint(f"Error: {e}", "RED")

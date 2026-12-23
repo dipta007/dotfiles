@@ -1,0 +1,16 @@
+# Public repo: ~/.kiro also holds sign-ins and sessions, so only config is allowed in.
+/*
+!/.gitignore
+!/install.sh
+!/agents/
+/agents/agent_config.json.example
+!/hooks/
+!/prompts/
+!/skills/
+!/steering/
+!/themes/
+!/settings/
+/settings/*
+!/settings/cli.json
+!/settings/mcp.json
+!/settings/permissions.yaml

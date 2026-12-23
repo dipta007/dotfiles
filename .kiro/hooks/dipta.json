@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "notify-done",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "\"$HOME/.claude/hooks/notify.sh\" done" },
+      "timeout": 10
+    },
+    {
+      "name": "notify-needs-approval",
+      "trigger": "PermissionRequest",
+      "action": { "type": "command", "command": "\"$HOME/.claude/hooks/notify.sh\" input" },
+      "timeout": 10
+    },
+    {
+      "name": "git-state-after-compaction",
+      "trigger": "PostCompact",
+      "action": { "type": "command", "command": "\"$HOME/.claude/hooks/session_context.sh\" | jq -r '.hookSpecificOutput.additionalContext'" },
+      "timeout": 15
+    }
+  ]
+}

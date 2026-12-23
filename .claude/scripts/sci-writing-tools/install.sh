@@ -18,7 +18,10 @@ has uvx || warn "uvx not found; needed for literature MCP servers"
 
 if has uv; then
   say "ensuring Zotero semantic dependencies"
-  uv tool install "zotero-mcp-server[semantic]==0.6.2" || warn "Zotero semantic installation failed"
+  # 0.18.1 was malware (54yyyu/zotero-mcp#955). Check that issue before changing this version.
+  if ! uv tool list 2>/dev/null | grep '^zotero-mcp-server v0\.18\.0$' >/dev/null; then
+    uv tool install --force --python 3.12 "zotero-mcp-server[semantic]==0.18.0" || warn "Zotero semantic installation failed"
+  fi
   say "ensuring local Docling dependencies"
   uv tool install --python 3.12 "docling-mcp[local]==3.2.0" || warn "Docling installation failed"
 fi

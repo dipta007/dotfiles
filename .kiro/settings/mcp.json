@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "semantic-scholar": { "command": "uvx", "args": ["--with", "mcp<2", "semantic-scholar-mcp"] },
+    "arxiv": { "command": "uvx", "args": ["arxiv-mcp-server"] },
+    "zotero": { "command": "zotero-mcp", "args": ["serve"], "timeout": 120000 },
+    "pandoc": { "command": "uvx", "args": ["mcp-pandoc"] },
+    "docling": {
+      "command": "docling-mcp-server",
+      "args": ["--transport", "stdio", "conversion", "generation"],
+      "env": { "DOCLING_MCP_CONVERSION_MODE": "local" },
+      "timeout": 120000
+    },
+    "exa": { "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa" },
+    "exa-agent": { "url": "https://mcp.exa.ai/mcp?tools=agent_tools&login" },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--user-data-dir", "${HOME}/.cache/kiro-playwright-profile", "--caps", "vision"]
+    },
+    "duckduckgo": { "command": "npx", "args": ["-y", "@oevortex/ddg_search"] },
+    "huggingface": { "url": "https://huggingface.co/mcp?login" },
+    "cloudflare": { "url": "https://mcp.cloudflare.com/mcp" },
+    "peekaboo": { "command": "peekaboo", "args": ["mcp"] },
+    "browse": { "command": "${HOME}/.local/bin/browse", "args": ["mcp"] },
+    "expedia": { "url": "https://www.expedia.com/mcp", "disabled": true },
+    "booking": {
+      "url": "https://demandapi-mcp.booking.com/v1/sp/mcp/",
+      "headers": {
+        "x-booking-affiliate-id": "${BOOKING_AFFILIATE_ID}",
+        "x-booking-authorization": "${BOOKING_DEMAND_API_KEY}"
+      },
+      "disabled": true
+    }
+  }
+}

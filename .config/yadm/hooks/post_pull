@@ -19,6 +19,9 @@ RD="$HOME/.claude/skills/research-deck/install.sh"
 SW="$HOME/.claude/scripts/sci-writing-tools/install.sh"
 [ -f "$SW" ] && bash "$SW" || true
 
+KIRO="$HOME/.kiro/install.sh"
+[ -f "$KIRO" ] && bash "$KIRO" || true
+
 MEMORY="$HOME/.config/opencode/extensions/private-memory/install.sh"
 if [ -f "$MEMORY" ]; then
   sh "$MEMORY" || echo "Warning: OpenCode memory dependencies need attention" >&2
